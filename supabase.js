@@ -40,3 +40,8 @@ export async function fetchMachinesByIds(ids) {
     `machines?id=in.(${idList})&select=id,name,brand,target_muscle,line`
   );
 }
+
+/** 2026-11-28: 브랜드 로고 목록 (brands 표 — 앱과 같은 원본). [{key, logo_path}] */
+export async function fetchBrands() {
+  return restGet('brands?select=key,logo_path');
+}

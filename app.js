@@ -1,7 +1,7 @@
 import { fetchGym, fetchGymMachineIds, fetchMachinesByIds } from './supabase.js';
 import { MUSCLE_ORDER, parseMuscles, primaryMuscle } from './muscles.js';
 import { machineImageUrl } from './images.js';
-import { brandLogoUrl, brandLabel } from './brandLogos.js';
+import { brandLogoUrl, brandLabel, loadBrandLogos } from './brandLogos.js';
 import { gympickLogoSvg } from './logo.js';
 import { storeCtaHtml } from './store.js';
 import { openMachineAppModal } from './modal.js';
@@ -331,6 +331,8 @@ async function main() {
   try {
     // 2026-10-26: 매니저 연결 여부와 무관하게 모든 헬스장에서 보유 머신
     // 웹페이지를 제공한다 (이전엔 manager_id 없으면 renderNoManager()로 막았음).
+    // 2026-11-28: 브랜드 로고 목록은 헬스장 조회와 동시에 받는다 (수 KB)
+    const logosReady = loadBrandLogos();
     const gym = await fetchGym(gymId);
     if (!gym) {
       renderNotFound();
@@ -341,6 +343,7 @@ async function main() {
     const machines = await fetchMachinesByIds(machineIds);
     // 이름순 정렬 (부위 그룹 내 순서)
     machines.sort((a, b) => a.name.localeCompare(b.name));
+    await logosReady;
 
     renderGym(gym, machines);
 
