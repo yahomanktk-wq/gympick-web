@@ -8,6 +8,7 @@ import { openMachineAppModal } from './modal.js';
 import { renderMachineDetailHtml, LOCK_MESSAGES } from './detail.js';
 import { renderBrandLockedHtml } from './brandScreen.js';
 import { mountOunwanSection } from './ounwan.js';
+import { mountLanding } from './landing.js';
 
 const root = document.getElementById('root');
 const storeCtaBar = document.getElementById('store-cta-bar');
@@ -322,7 +323,12 @@ function renderGym(gym, machines) {
 async function main() {
   const gymId = getGymIdFromPath();
   if (!gymId) {
-    renderNotFound();
+    // 2026-12-15: 메인 주소(gympick.kr/)는 랜딩 화면(링크트리 내용 + 스크롤 영상)
+    if (window.location.pathname === '/' || window.location.pathname === '') {
+      mountLanding(root);
+    } else {
+      renderNotFound();
+    }
     return;
   }
 
